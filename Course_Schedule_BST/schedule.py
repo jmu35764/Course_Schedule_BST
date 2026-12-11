@@ -138,10 +138,16 @@ if __name__ == "__main__":
     test_01 = Schedule()
     #test_01.load_csv("courses.csv")
     test_01.load_csv("courses_2023.csv")
-    a_class = test_01._private.search(("AIR","154","01H" ))
+    a_class = test_01._private.search(("AIR","154","01HL" ))
     a_class.format_row()
-    #bio_class.format_row()
+    print(test_01._private.inorder_items())
     
+
+
+    #bio_class.format_row()
+
+
+
     #allbio = test_01.search_courses("bio", "", "")
     #candin = test_01.search_courses_and_instr("bio", "", "", "Hardage")
     #bob = test_01.search_courses("BOB", None, None)
