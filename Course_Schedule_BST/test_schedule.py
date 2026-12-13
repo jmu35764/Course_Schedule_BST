@@ -15,3 +15,9 @@ class TestSchedule(unittest.TestCase):
         tree.insert(1,1)
         self.assertEqual(tree.height(), 0)
 
+    def test_tree_heights(self):
+        bst_tree = BSTMap()
+        bst_tree.insert(1, 10)
+        bst_tree.insert(2, 20)
+        bst_tree.insert(3, 30)
+        self.assertEqual(bst_tree.height(),2)
