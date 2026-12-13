@@ -149,22 +149,23 @@ if __name__ == "__main__":
         item.format_row()
     
     #CODE FOR LISTING ITEMS THAT ARE FILTERED
-    test_03 = Schedul
+    test_03 = Schedule()
+    test_03.load_csv("courses_2023.csv")
     subject = input("Subject: ").strip().upper()
     catalog = input("Catalog: ").strip()
     section = input("Section: ").strip().upper()
     instructor = input("Instructor last name: ").strip().casefold()
 
-    for _, item in test_01._private.inorder_items():
-        if (subject == "" or item.subject == subject)
+    for _, item in test_03._private.inorder_items():
+        if ((subject == "" or item.subject == subject)
             and (catalog == "" or item.catalog == catalog)
             and (section == "" or item.section == section)
-            and (instructor == "" or item.Instructor.split(",", 1)[0].strip().casefold() == instructor)
+            and (instructor == "" or item.Instructor.split(",", 1)[0].strip().casefold() == instructor)):
             item.format_row()
     
-    print(test_01._private.height())
-    test_02 = Schedule()
-    print(test_02._private.height())
+    # print(test_01._private.height())
+    # test_02 = Schedule()
+    # print(test_02._private.height())
     #bio_class.format_row()
 
 

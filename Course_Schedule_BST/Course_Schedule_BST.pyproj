@@ -4,7 +4,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>0bda5658-88ec-4436-abfe-54d22c389e0c</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>schedule.py</StartupFile>
+    <StartupFile>main.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>

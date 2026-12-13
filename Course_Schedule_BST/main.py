@@ -4,7 +4,7 @@ from schedule import Schedule
 
 def main():
     schedule = Schedule()
-    schedule.load_csv("courses.csv")
+    schedule.load_csv("courses_2023.csv")
     entry = 1
 
     while(entry !=0):
@@ -22,7 +22,7 @@ def main():
         if (entry >= 0) or (entry <= 5):
             match entry:
                 case 1:
-                    for _, item in test_01._private.inorder_items():
+                    for _, item in schedule._private.inorder_items():
                         item.format_row()
 
                 case 2:
@@ -37,18 +37,43 @@ def main():
                 
                 case 3:
                     #return schedule.search_courses("", "", "")
-                    comb_course = schedule.search_courses("", "", "")
+                    #comb_course = schedule.search_courses("", "", "")
                     #print(comb_course)
+                    subject = input("Subject: ").strip().upper()
+                    catalog = input("Catalog: ").strip()
+                    section = input("Section: ").strip().upper()
+
+                    for _, item in schedule._private.inorder_items():
+                        if ((subject == "" or item.subject == subject)
+                        and (catalog == "" or item.catalog == catalog)
+                        and (section == "" or item.section == section)):
+                            item.format_row()
 
                 case 4:
                     #return schedule.search_instructor()
-                    instr_course = schedule.search_instructor()
+                    #instr_course = schedule.search_instructor()
                     #print(instr_course)
+                    instructor = input("Instructor last name: ").strip().casefold()
+
+                    for _, item in schedule._private.inorder_items():
+                        if (instructor == "" or item.Instructor.split(",", 1)[0].strip().casefold() == instructor):
+                            item.format_row()
 
                 case 5:
                     #return schedule.search_courses_and_instr("","","","")
-                    field_instr = schedule.search_courses_and_instr("","","","")
+                    #field_instr = schedule.search_courses_and_instr("","","","")
                     #print(field_instr)
+                    subject = input("Subject: ").strip().upper()
+                    catalog = input("Catalog: ").strip()
+                    section = input("Section: ").strip().upper()
+                    instructor = input("Instructor last name: ").strip().casefold()
+
+                    for _, item in schedule._private.inorder_items():
+                        if ((subject == "" or item.subject == subject)
+                        and (catalog == "" or item.catalog == catalog)
+                        and (section == "" or item.section == section)
+                        and (instructor == "" or item.Instructor.split(",", 1)[0].strip().casefold() == instructor)):
+                            item.format_row()
 
                 case 0:
                     return print("Exiting....")
