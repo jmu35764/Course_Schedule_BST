@@ -11,7 +11,7 @@ class TestSchedule(unittest.TestCase):
         self.assertEqual(tree.height(), -1)
 
     def test_single_node(self):
-        tree = BTSMap()
+        tree = BSTMap()
         tree.insert(1,1)
         self.assertEqual(tree.height(), 0)
 
