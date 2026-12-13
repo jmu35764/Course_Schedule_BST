@@ -22,15 +22,17 @@ def main():
         if (entry >= 0) or (entry <= 5):
             match entry:
                 case 1:
-                    full_sched = [item.format_row() for item in schedule._private.values()]
-                    #print(full_sched)
+                    for _, item in test_01._private.inorder_items():
+                        item.format_row()
 
                 case 2:
                     subject = input("Subject: ").strip().upper()
                     catalog = input("Catalog: ").strip()
                     section = input("Section: ").strip().upper()
                     key = (subject, catalog, section)
-                    course = schedule.get_spef_section(key)
+                    #course = schedule.get_spef_section(key)
+                    course = schedule._private.search(key)
+                    course.format_row()
                     #print(course)
                 
                 case 3:

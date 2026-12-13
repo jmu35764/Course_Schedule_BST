@@ -89,18 +89,22 @@ class BSTMap:
     # A correct, recursive implementation should compute
     # the number of edges on the longest root-to-leaf path.
     #
-    def height(self):
-        """Return the height of the BST (students must implement)."""
-        if self._root is None:
+    def subtree_height(self, node):
+        if node is None:
             return -1
-        if self._root.left and self._root.right:
-            return 1+max(height(_root.left), height(_root.right))
-        elif _root.left:
-            return 1+height(_root.left)
-        elif _root.right:
-            return 1+height(_root.right)
+        if node.left and node.right:
+            return 1+max(self.subtree_height(node.left), self.subtree_height(node.right))
+        elif node.left:
+            return 1+self.subtree_height(node.left)
+        elif node.right:
+            return 1+self.subtree_height(node.right)
         else:
             return 0
+
+    
+    def height(self):
+        """Return the height of the BST (students must implement)."""
+        return self.subtree_height(self._root)
 
     # ---------------------------------------------------------
 
@@ -240,18 +244,22 @@ class AVLTreeMap:
         return y
 
     # ------------------------ HEIGHT ------------------------
-    def height(self):
-        """Return the height of the BST (students must implement)."""
-        if self._root is None:
+    def subtree_height(self, node):
+        if node is None:
             return -1
-        if self._root.left and self._root.right:
-            return 1+max(height(_root.left), height(_root.right))
-        elif _root.left:
-            return 1+height(_root.left)
-        elif _root.right:
-            return 1+height(_root.right)
+        if node.left and node.right:
+            return 1+max(self.subtree_height(node.left), self.subtree_height(node.right))
+        elif node.left:
+            return 1+self.subtree_height(node.left)
+        elif node.right:
+            return 1+self.subtree_height(node.right)
         else:
             return 0
+
+    
+    def height(self):
+        """Return the height of the BST (students must implement)."""
+        return self.subtree_height(self._root)
 
     # TODO: STUDENT IMPLEMENTATION REQUIRED
     # Students must compute the TRUE height of the AVL tree
