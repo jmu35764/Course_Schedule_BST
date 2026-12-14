@@ -63,3 +63,8 @@ class TestSchedule(unittest.TestCase):
         bst_list = [item.format_row() for _, item in bst_sched._private.inorder_items()]
         avl_list = [item.format_row() for _, item in avl_sched._private.inorder_items()]
         self.assertEqual(bst_list, avl_list)
+
+        key = ("AIR", "154", "01HL")
+        bst_course = bst_sched._private.search(bst_key)
+        avl_course = avl_sched._private.search(avl_key)
+        self.assertEqual(bst_course, avl_course)
