@@ -44,11 +44,13 @@ def main():
                     catalog = input("Catalog: ").strip()
                     section = input("Section: ").strip().upper()
 
-                    for _, item in schedule._private.inorder_items():
-                        if ((subject == "" or item.subject == subject)
+                    emp_list = [item.format_row() for _, item in schedule._private.inorder_items()
+                        if (subject == "" or item.subject == subject)
                         and (catalog == "" or item.catalog == catalog)
-                        and (section == "" or item.section == section)):
-                            emp_list = item.format_row()
+                        and (section == "" or item.section == section)]
+
+                    if emp_list == []:
+                        print("Invalid Entry")
 
                 case 4:
                     #return schedule.search_instructor()
@@ -57,8 +59,7 @@ def main():
                     instructor = input("Instructor last name: ").strip().casefold()
 
                     for _, item in schedule._private.inorder_items():
-                        if (instructor == "" or item.Instructor.split(",", 1)[0].strip().casefold() 
-                            
+                        if (instructor == "" or item.Instructor.split(",", 1)[0].strip().casefold()
                             == instructor):
                             item.format_row()
 
