@@ -65,6 +65,6 @@ class TestSchedule(unittest.TestCase):
         self.assertEqual(bst_list, avl_list)
 
         key = ("AIR", "154", "01HL")
-        bst_course = bst_sched._private.search(bst_key)
-        avl_course = avl_sched._private.search(avl_key)
+        bst_course = bst_sched._private.search(key)
+        avl_course = avl_sched._private.search(key)
         self.assertEqual(bst_course, avl_course)
