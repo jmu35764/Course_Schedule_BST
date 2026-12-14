@@ -27,7 +27,7 @@ class TestSchedule(unittest.TestCase):
         avl_tree.insert(3, 30)
         self.assertEqual(avl_tree.height(),1)
 
-    def test_search(self)
+    def test_search(self):
         bst_tree = BSTMap()
         bst_tree.insert(4, 13)
         bst_tree.insert(12, 5)
@@ -35,3 +35,7 @@ class TestSchedule(unittest.TestCase):
         bst_tree.insert(19, 6)
         self.assertEqual(bst_tree.search(4),13)
         self.assertEqual(bst_tree.search(19),6)
+        bst_tree.insert(4, 16)
+        bst_tree.insert(19,1)
+        self.assertEqual(bst_tree.search(4),16)
+        self.assertEqual(bst_tree.search(19),1)
