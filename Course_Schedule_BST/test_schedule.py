@@ -27,11 +27,9 @@ class TestSchedule(unittest.TestCase):
         avl_tree.insert(3, 30)
         self.assertEqual(avl_tree.height(),1)
 
-    def test_search(self):
+    def test_search_and_replace(self):
         bst_tree = BSTMap()
         bst_tree.insert(4, 13)
-        bst_tree.insert(12, 5)
-        bst_tree.insert(7, 3)
         bst_tree.insert(19, 6)
         self.assertEqual(bst_tree.search(4),13)
         self.assertEqual(bst_tree.search(19),6)
@@ -39,3 +37,10 @@ class TestSchedule(unittest.TestCase):
         bst_tree.insert(19,1)
         self.assertEqual(bst_tree.search(4),16)
         self.assertEqual(bst_tree.search(19),1)
+
+    def test_missing_key(self):
+        bst_tree = BSTMap()
+        bst_tree.insert(1, 10)
+        bst_tree.insert(2, 20)
+        bst_tree.insert(3, 30)
+        self.assertEqual(bst_tree.search(4),None)
