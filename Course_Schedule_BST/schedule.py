@@ -5,23 +5,36 @@ from search_trees import BSTMap, AVLTreeMap
 
 class Schedule:
 
-    def __init__(self):
+    def __init__(self, tree = 0):
         #self.reader = {}
-        self._private = self.select_tree()
+        self._private = self.select_tree(tree)
     
-    def select_tree(self):
-        tree = 0
-        while (tree != 1 or tree != 2):
-            print("Select Tree type")
-            print("1. BST")
-            print("2. AVL")
-            tree = int(input())
+    def select_tree(self, tree):
+        #tree = 0
+        if tree == 0:
+            while (tree != 1 or tree != 2):
+                print("Select Tree type")
+                print("1. BST")
+                print("2. AVL")
+                tree = int(input())
 
-            if tree == 1:
-                #print("B map selected")
-                return BSTMap()
-            elif tree == 2:
-                return AVLTreeMap()
+                if tree == 1:
+                    #print("B map selected")
+                    return BSTMap()
+                elif tree == 2:
+                    return AVLTreeMap()
+                else:
+                    print("Invlid Entry")
+
+        elif tree == 1:
+            return BSTMap()
+        
+        elif tree == 2:
+            return AVLTreeMap()
+
+        else:
+            tree == 0
+
 
 
 

@@ -25,6 +25,8 @@ def main():
                     for _, item in schedule._private.inorder_items():
                         item.format_row()
 
+                    print(schedule._private.height())
+
                 case 2:
                     subject = input("Subject: ").strip().upper()
                     catalog = input("Catalog: ").strip()

@@ -53,3 +53,13 @@ class TestSchedule(unittest.TestCase):
 
         emp_list = [item for _, item in bst_tree.inorder_items() if (item == 40)]
         self.assertEqual(emp_list,[])
+
+    def test_BST_AVL_same(self):
+        bst_sched = Schedule(1)
+        bst_sched.load_cvs("courses.csv")
+        avl_sched = Schedule(2)
+        avl_sched.load_csv("courses.csv")
+
+        bst_list = [item.format_row() for _, item in bst_sched._private.inorder_items()]
+        avl_list = [item.format_row() for _, item in avl_sched._private.inorder_items()]
+        self.assertEqual(bst_list, avl_list)
