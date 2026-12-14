@@ -56,9 +56,9 @@ class TestSchedule(unittest.TestCase):
 
     def test_BST_AVL_same(self):
         bst_sched = Schedule(1)
-        bst_sched.load_cvs("courses.csv")
+        bst_sched.load_csv("courses_2023.csv")
         avl_sched = Schedule(2)
-        avl_sched.load_csv("courses.csv")
+        avl_sched.load_csv("courses_2023.csv")
 
         bst_list = [item.format_row() for _, item in bst_sched._private.inorder_items()]
         avl_list = [item.format_row() for _, item in avl_sched._private.inorder_items()]
