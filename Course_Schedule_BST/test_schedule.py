@@ -44,3 +44,17 @@ class TestSchedule(unittest.TestCase):
         bst_tree.insert(2, 20)
         bst_tree.insert(3, 30)
         self.assertEqual(bst_tree.search(4),None)
+
+    def test_unmatched_filter(self):
+        bst_tree = BSTMap()
+        bst_tree.load_csv("courses_2023_simplified.csv")
+        subject = "BOB"
+        catalog = ""
+        section = ""
+        emp_list = []
+        emp_list = [item.format_row() for _, item in self._private.inorder_items()
+            if (subject == "" or item.subject == subject)
+            and (catalog == "" or item.catalog == catalog)
+            and (section == "" or item.section == section)
+            and (instructor == "" or item.Instructor.split(",", 1)[0].strip().casefold() == instructor)]
+        self.assertEqual(emp_list, [])

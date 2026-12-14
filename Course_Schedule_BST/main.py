@@ -39,6 +39,7 @@ def main():
                     #return schedule.search_courses("", "", "")
                     #comb_course = schedule.search_courses("", "", "")
                     #print(comb_course)
+                    emp_list = []
                     subject = input("Subject: ").strip().upper()
                     catalog = input("Catalog: ").strip()
                     section = input("Section: ").strip().upper()
@@ -47,7 +48,7 @@ def main():
                         if ((subject == "" or item.subject == subject)
                         and (catalog == "" or item.catalog == catalog)
                         and (section == "" or item.section == section)):
-                            item.format_row()
+                            emp_list = item.format_row()
 
                 case 4:
                     #return schedule.search_instructor()
@@ -56,7 +57,9 @@ def main():
                     instructor = input("Instructor last name: ").strip().casefold()
 
                     for _, item in schedule._private.inorder_items():
-                        if (instructor == "" or item.Instructor.split(",", 1)[0].strip().casefold() == instructor):
+                        if (instructor == "" or item.Instructor.split(",", 1)[0].strip().casefold() 
+                            
+                            == instructor):
                             item.format_row()
 
                 case 5:

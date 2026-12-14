@@ -32,6 +32,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="courses_2023.csv" />
+    <Content Include="courses_2023_simplified.csv" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
   <!-- Uncomment the CoreCompile target to enable the Build command in
